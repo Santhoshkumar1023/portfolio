@@ -875,6 +875,12 @@
 
 <body>
 
+  <!-- Résumé download alert (Netlify Forms) -->
+  <form name="resume-download" data-netlify="true" hidden>
+    <input type="text" name="source">
+  </form>
+
+
   
   
 
@@ -1182,6 +1188,14 @@
     const menuBtn = document.querySelector('.menu-btn'), links = document.querySelector('.nav-links');
     menuBtn.addEventListener('click', () => menuBtn.setAttribute('aria-expanded', links.classList.toggle('open')));
     links.addEventListener('click', () => { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); });
+    document.querySelectorAll('a[download]').forEach(a => a.addEventListener('click', () => {
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ 'form-name': 'resume-download', source: document.referrer || 'direct visit' }),
+        keepalive: true
+      }).catch(() => {});
+    }));
   </script>
 </body>
 
